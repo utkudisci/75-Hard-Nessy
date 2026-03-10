@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">75 Hard</string>
+    <string name="title_activity_main">75 Hard</string>
+    <string name="package_name">com.hard75.app</string>
+    <string name="custom_url_scheme">com.hard75.app</string>
+</resources>
