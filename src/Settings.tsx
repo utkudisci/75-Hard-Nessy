@@ -39,6 +39,7 @@ interface SettingsProps {
   onDebugCompleteAll?: () => void;
   onDebugGenerateRandom?: () => void;
   onDebugReset?: () => void;
+  onDebugNextDay?: () => void;
 }
 
 export default function SettingsView({
@@ -54,6 +55,7 @@ export default function SettingsView({
   onDebugCompleteAll,
   onDebugGenerateRandom,
   onDebugReset,
+  onDebugNextDay,
 }: SettingsProps) {
   const [showDebug, setShowDebug] = useState(false);
   const { t } = useTranslation(settings.language);
@@ -412,6 +414,17 @@ export default function SettingsView({
                     <div className="text-left">
                       <p className="text-sm font-bold text-zinc-300">{t('debug.addDay')}</p>
                       <p className="text-[10px] text-zinc-600">{t('debug.addDayDesc')}</p>
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={onDebugNextDay}
+                    className="w-full p-3 bg-zinc-900 rounded-xl border border-zinc-800 hover:border-cyan-500/50 hover:bg-cyan-500/5 transition-all flex items-center gap-3"
+                  >
+                    <Calendar size={16} className="text-cyan-500" />
+                    <div className="text-left">
+                      <p className="text-sm font-bold text-zinc-300">{t('debug.nextDay')}</p>
+                      <p className="text-[10px] text-zinc-600">{t('debug.nextDayDesc')}</p>
                     </div>
                   </button>
 

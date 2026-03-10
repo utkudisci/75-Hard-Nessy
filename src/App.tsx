@@ -25,7 +25,7 @@ import {
   resetWithArchive, savePhotoNote, getAllPhotoNotes,
   getAllBadges, checkAndUnlockBadges, getStats, getChallengeHistory,
   getBadgesByCategory, getBadgeProgress, calculateUserStats,
-  updateLifetimeStats, getLifetimeStats,
+  updateLifetimeStats, getLifetimeStats, createProgress, updateDayDate,
   debugAddDay, debugCompleteThreeWeeks, debugCompleteToday,
   debugCompleteAll, debugGenerateRandomHistory, resetAllProgress,
 } from './database';
@@ -138,7 +138,8 @@ export default function App() {
       ]);
       
       // Update lifetime stats if current day is higher than max
-      if (today.day > (lifetimeStats.max_day_reached || 0)) {
+      const maxDayReached = lifetimeStats.maxDayReached || lifetimeStats.max_day_reached || 0;
+      if (today.day > maxDayReached) {
         await updateLifetimeStats(today.day, false);
       }
       
@@ -822,7 +823,27 @@ export default function App() {
             onDebugCompleteToday={async () => { await debugCompleteToday(); await loadData(); }}
             onDebugCompleteAll={async () => { await debugCompleteAll(); await loadData(); }}
             onDebugGenerateRandom={async () => { await debugGenerateRandomHistory(30); await loadData(); }}
-            onDebugReset={async () => { await resetAllProgress(); await loadData(); }} />
+            onDebugReset={async () => { await resetAllProgress(); await loadData(); }}
+            onDebugNextDay={async () => {
+              if (!todayProgress) return;
+              // Mark current day as completed
+              const completedToday: DayProgress = {
+                ...todayProgress,
+                workout1: 1, workout2: 1, diet: 1, water: 3.8, reading: 1, photo: 1, completed: 1
+              };
+              await updateProgress(completedToday);
+              // Update lifetime stats with current day
+              await updateLifetimeStats(todayProgress.day, false);
+              // Change current day's date to "yesterday" so system creates new "today"
+              const yesterday = new Date();
+              yesterday.setDate(yesterday.getDate() - 1);
+              await updateDayDate(todayProgress.day, yesterday.toISOString().split('T')[0]);
+              // Create next day progress (this will become the new "today")
+              const today = new Date();
+              const todayStr = today.toISOString().split('T')[0];
+              await createProgress(todayProgress.day + 1, todayStr);
+              await loadData();
+            }} />
         )}
       </AnimatePresence>
 

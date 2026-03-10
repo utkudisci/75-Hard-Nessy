@@ -183,6 +183,8 @@ export const en = {
     title: 'Debug Tools',
     addDay: 'Add 1 Day',
     addDayDesc: 'Create new day with random data',
+    nextDay: 'Next Day',
+    nextDayDesc: 'Skip to next day (simulates time passing)',
     complete3Weeks: 'Complete 3 Weeks',
     complete3WeeksDesc: 'Instantly complete 21 days',
     completeToday: 'Complete Today',

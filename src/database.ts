@@ -488,6 +488,19 @@ export const getLifetimeStats = async () => {
   return result.values?.[0] || { maxDayReached: 0, totalChallengesCompleted: 0, totalDaysCompletedAllTime: 0 };
 };
 
+// Debug: Change a day's date (for testing "next day" functionality)
+export const updateDayDate = async (day: number, newDate: string): Promise<void> => {
+  if (!isNative()) {
+    const progress = mockStorage.progress.find(p => p.day === day);
+    if (progress) {
+      progress.date = newDate;
+    }
+    return;
+  }
+  const db = await getDB();
+  await db.run('UPDATE progress SET date = ? WHERE day = ?', [newDate, day]);
+};
+
 export const updateLifetimeStats = async (currentDay: number, isCompleted: boolean = false) => {
   const lifetime = await getLifetimeStats();
   const newMaxDay = Math.max(lifetime.maxDayReached || 0, currentDay);

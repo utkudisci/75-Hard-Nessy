@@ -183,6 +183,8 @@ export const tr = {
     title: 'Hata Ayıklama Araçları',
     addDay: '1 Gün Ekle',
     addDayDesc: 'Rastgele veri ile yeni gün oluştur',
+    nextDay: 'Sonraki Gün',
+    nextDayDesc: 'Bir sonraki güne atla (zamanı simüle et)',
     complete3Weeks: '3 Haftayı Tamamla',
     complete3WeeksDesc: 'Anında 21 günü tamamla',
     completeToday: 'Bugünü Tamamla',

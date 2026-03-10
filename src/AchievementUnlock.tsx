@@ -14,6 +14,10 @@ interface AchievementUnlockProps {
   soundEnabled: boolean;
 }
 
+// Global Set to track processed badge IDs across the entire app session
+// This persists even if the component re-renders
+const globallyProcessedBadgeIds = new Set<string>();
+
 // ===== CATEGORY-SPECIFIC TUNES =====
 
 // 🏆 MILESTONE: Victory fanfare - triumphant major chords
@@ -323,21 +327,19 @@ const getCategoryName = (category: BadgeCategory, language: 'en' | 'tr'): string
 
 export default function AchievementUnlock({ badges, language, soundEnabled }: AchievementUnlockProps) {
   const [newBadges, setNewBadges] = useState<Badge[]>([]);
-  const [processedIds, setProcessedIds] = useState<Set<string>>(new Set());
   const [currentBadge, setCurrentBadge] = useState<Badge | null>(null);
 
   useEffect(() => {
     // Check for newly unlocked badges
-    const unlocked = badges.filter(b => b.unlocked_at && !processedIds.has(b.id));
+    // Use global Set to persist across re-renders and prevent showing same badge twice
+    const unlocked = badges.filter(b => b.unlocked_at && !globallyProcessedBadgeIds.has(b.id));
     
     if (unlocked.length > 0) {
       // Add to queue
       setNewBadges(prev => [...prev, ...unlocked]);
       
-      // Mark as processed
-      const newIds = new Set(processedIds);
-      unlocked.forEach(b => newIds.add(b.id));
-      setProcessedIds(newIds);
+      // Mark as processed globally (persists across re-renders)
+      unlocked.forEach(b => globallyProcessedBadgeIds.add(b.id));
     }
   }, [badges]);
 
